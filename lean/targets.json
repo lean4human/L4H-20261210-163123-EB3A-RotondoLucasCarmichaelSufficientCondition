@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163123-EB3A-RotondoLucasCarmichaelSufficientCondition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every choice of positive natural numbers $a,b,c,d,p,q,r,k$, suppose that $p,q,r$ are pairwise distinct odd primes and that\n$$k=pqr,\\qquad p+1=ad,\\qquad q+1=bd,\\qquad r+1=cd,$$\n$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$\nProve that $k$ is a Lucas-Carmichael number, that is, $k$ is squarefree and composite, $k>1$, and every prime $s$ dividing $k$ satisfies $s+1\\mid k+1$.",
+          "title": "Rotondo’s Lucas-Carmichael sufficient-condition conjecture in OEIS A006972",
+          "value": "The criterion supplies an arithmetic test for the Lucas-Carmichael property of products of three distinct odd primes, using a common gcd and a single divisibility condition."
+        },
+        "zh": {
+          "statement": "对任意正自然数 $a,b,c,d,p,q,r,k$，设 $p,q,r$ 为两两不同的奇素数，且满足\n$$k=pqr,\\qquad p+1=ad,\\qquad q+1=bd,\\qquad r+1=cd,$$\n$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$\n证明 $k$ 是卢卡斯–卡迈克尔数，即 $k$ 是无平方因子的合数，$k>1$，且对每个整除 $k$ 的素数 $s$ 都有 $s+1\\mid k+1$。",
+          "title": "Rotondo 的 OEIS A006972 卢卡斯–卡迈克尔数充分条件猜想",
+          "value": "该条件利用三个奇素数后继的最大公因数与一条整除关系，为三素数乘积具有卢卡斯–卡迈克尔性质提供算术判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Davide Rotondo"
+        ],
+        "locator": "OEIS A006972, COMMENTS (%C), second comment, beginning “Conjecture: if k = p*q*r”, signed Davide Rotondo, 23 December 2020. NAME (%N) gives the definition.",
+        "path": "README.md",
+        "prior_credit": "Davide Rotondo proposed this sufficient condition on 23 December 2020. The fixed Trureturing Lean theorem RotondoLucasCarmichaelCriterion.result proves the full conjecture for every admissible tuple of natural numbers.",
+        "revision": "1cb60251f590ef3c42ac979202bd5514059b4b1e",
+        "sha256": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982"
+      },
+      "state": "preparing",
+      "target_digest": "99f90aaaf8a7965cd006f30e2e3e9a6f8a8e07684f9ef71bdcdaeb65ab6cc249"
+    }
+  }
 }
