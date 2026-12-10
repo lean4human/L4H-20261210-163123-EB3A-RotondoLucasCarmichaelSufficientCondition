@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero cannot occur among any of the eight variables in a source-admissible tuple.",
+      "clause": "positive-naturals",
+      "conclusion": "The positivity premises therefore preserve the admissible tuples in the OEIS implication and its conclusion.",
+      "definitions": "Each positive natural number is represented by a natural number and a strict lower bound of zero.",
+      "dependencies": "This correspondence uses primality, the prime product equality, and all three successor equations.",
+      "hypotheses": "Prime positivity gives positive p, q and r, hence positive k. Each of the three successor products is positive, forcing both of its factors to be positive.",
+      "nonvacuity": "The tuple recorded in the archive, with coefficients 1, 2, 5, gcd 4 and product 399, meets every positivity premise.",
+      "quantifiers": "The conjecture is asserted for every tuple of eight natural numbers in the stated order.",
+      "scope_and_credit": "The positive-natural formulation makes explicit a consequence of Rotondo’s original conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The oddness premises exclude the even prime two, and the inequalities exclude every repeated factor.",
+      "clause": "distinct-odd-primes",
+      "conclusion": "The distinct odd primes are premises of the sufficient condition whose consequent is the Lucas-Carmichael property of their product.",
+      "definitions": "Nat.Prime signifies primality in the naturals, Odd signifies oddness, and the three inequalities express pairwise distinctness.",
+      "dependencies": "The fact that the three integers are factors of the same k comes from the separate product equality.",
+      "hypotheses": "The three Nat.Prime premises, three Odd premises and three pairwise inequalities preserve every factor restriction in the OEIS comment.",
+      "nonvacuity": "The archived instance uses the distinct odd primes three, seven and nineteen.",
+      "quantifiers": "Primality, oddness and pairwise distinctness constrain all three named prime factors in each universally quantified tuple.",
+      "scope_and_credit": "Rotondo states the oddness and distinctness hypotheses explicitly in the second OEIS comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a complete admissible tuple the factors are primes greater than one, so their product is greater than one.",
+      "clause": "three-prime-product",
+      "conclusion": "The concluding predicate concerns that same k, the product appearing on the left side of this equation.",
+      "definitions": "Juxtaposition in the manuscript represents natural-number multiplication in the displayed three-factor product.",
+      "dependencies": "The equality uses natural multiplication, and the factor conditions are supplied by the separate prime hypotheses.",
+      "hypotheses": "The hypothesis fixes k to the product of p, q and r, as the first equation of Rotondo’s comment specifies.",
+      "nonvacuity": "The archived instance has k equal to 399, the product of three, seven and nineteen.",
+      "quantifiers": "The equality relates the universally quantified k to the same three quantified factors p, q and r.",
+      "scope_and_credit": "OEIS COMMENTS line 202 supplies this exact three-factor scope for Rotondo’s sufficient condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a product were zero or one, its truncated predecessor would be zero. Primality excludes that predecessor, so adding one recovers the original product.",
+      "clause": "successor-equations",
+      "conclusion": "All three equations remain hypotheses for the Lucas-Carmichael conclusion in the same implication.",
+      "definitions": "Each successor equality adds one to the corresponding prime and equates the result with a product using the shared d.",
+      "dependencies": "The natural-subtraction equivalence uses positive p, q and r, which follow from primality.",
+      "hypotheses": "For positive natural p, p equals a times d minus one exactly when p plus one equals a times d. The q and r cases use the same equivalence.",
+      "nonvacuity": "In the archived tuple the three successors are four, eight and twenty, and the corresponding products with d equal those values.",
+      "quantifiers": "Each equation uses the corresponding prime and one of the three coefficients in the universally quantified tuple.",
+      "scope_and_credit": "The subtraction equations are Rotondo’s. The manuscript and Lean write their equivalent successor forms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each successor is positive, and their common gcd is positive. The zero value of d cannot satisfy the stated hypotheses.",
+      "clause": "gcd-of-successors",
+      "conclusion": "This exact gcd equality is retained as a premise for the Lucas-Carmichael conclusion on k.",
+      "definitions": "Associativity of natural gcd identifies the three-argument gcd with the gcd of the first successor and the gcd of the other two.",
+      "dependencies": "The correspondence uses Nat.gcd and its associativity over natural numbers, including the three displayed successors.",
+      "hypotheses": "Lean uses equality with the specified gcd of the three successors, which is the condition in the OEIS comment.",
+      "nonvacuity": "The gcd of four, eight and twenty in the archived instance is four, the stated value of d.",
+      "quantifiers": "The equality determines the quantified d from all three quantified prime successors for each admissible tuple.",
+      "scope_and_credit": "The gcd restriction is present in Rotondo’s comment and is retained in the cited Trureturing theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive coefficients give a positive divisor and k plus one is positive by construction.",
+      "clause": "product-divides-successor",
+      "conclusion": "This is a sufficient-condition hypothesis and the resulting predicate still concerns the same k.",
+      "definitions": "The notation abcd denotes multiplication of all four factors, and the divisibility symbol puts that product on the divisor side.",
+      "dependencies": "This clause uses natural divisibility, the product of a, b, c and d, and the successor of k.",
+      "hypotheses": "Lean preserves the hypothesis that a times b times c times d divides k plus one, in the direction stated by Rotondo.",
+      "nonvacuity": "The archive gives divisor forty and successor four hundred in its admissible instance.",
+      "quantifiers": "The divisibility premise applies to the product of the four stated coefficients and the successor of the same quantified k.",
+      "scope_and_credit": "The product divisibility condition is from OEIS COMMENTS line 202 and precedes the implication’s conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict lower bound excludes zero and one from the intended composite numbers even though both are nonprime.",
+      "clause": "squarefree-composite",
+      "conclusion": "The predicate requires squarefreeness, nonprimality and the strict lower bound simultaneously.",
+      "definitions": "Squarefree expresses absence of a squared prime factor, and nonprimality together with k greater than one expresses compositeness.",
+      "dependencies": "The local predicate uses Mathlib’s Squarefree and Nat.Prime and the natural ordering for the bound.",
+      "hypotheses": "The structural properties belong to the consequent introduced by the Lucas-Carmichael predicate.",
+      "nonvacuity": "The admissible example k equal to 399 is squarefree and composite because it is a product of three distinct primes.",
+      "quantifiers": "The three structural properties hold for the same k for every tuple that satisfies the universal implication’s premises.",
+      "scope_and_credit": "Squarefree compositeness comes from OEIS NAME. Rotondo’s comment uses that defined property as its conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The primality premise excludes zero, one and composite divisors from this universal condition.",
+      "clause": "all-prime-divisors",
+      "conclusion": "Each prime divisor’s successor divides the successor of k, in the direction specified by the OEIS name.",
+      "definitions": "The final conjunct quantifies over prime divisors of k and assigns to each the divisibility relation between their successors.",
+      "dependencies": "This conjunct uses natural primality, natural divisibility and the successor operation for the divisor and for k.",
+      "hypotheses": "For each candidate s, the prime-divisor condition requires both Nat.Prime s and s dividing k.",
+      "nonvacuity": "For the archived admissible k, the prime divisors three, seven and nineteen have successors four, eight and twenty, all dividing four hundred.",
+      "quantifiers": "The inner universal quantifier ranges over all natural s, with primality and divisibility by s as its antecedents.",
+      "scope_and_credit": "The divisibility conclusion comes from OEIS NAME and is included in the predicate concluded by Rotondo’s implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "422ba67a981d70b85266fd33a59cdebced8193d0197fa14778081de4f2440533",
+  "repository": "lean4human/L4H-20261210-163123-EB3A-RotondoLucasCarmichaelSufficientCondition",
+  "reviewer_operation": "site-review-HgiLswc5-a8Oc1grY39WnUTlhQ1rAtgMxjI-w8VGfcc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared OEIS A006972 NAME and Rotondo’s complete second COMMENTS sentence with the frozen English manuscript, the two submitted translations and Target.lean. Every premise and the full sufficient-condition conclusion are accounted for. The source definition requires squarefree compositeness and the successor-divisibility rule for each prime divisor. Positivity follows from the source premises, the successor equations preserve the original natural subtraction, and the nested gcd equals the stated gcd of three successors. The full OEIS entry and fixed problem archive identify exactly one independent conjecture. The archived Trureturing declaration proves this implication with the same domain, premises and consequent.",
+  "source_digest": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982",
+  "target_id": "proposition"
+}
