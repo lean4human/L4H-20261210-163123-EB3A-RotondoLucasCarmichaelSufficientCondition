@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every choice of positive natural numbers $a,b,c,d,p,q,r,k$, suppose that $p,q,r$ are pairwise distinct odd primes and that",
+      "id": "positive-naturals",
+      "lean_fragment": "  ∀ a b c d p q r k : ℕ,\n    0 < a → 0 < b → 0 < c → 0 < d →\n    0 < p → 0 < q → 0 < r → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose that $p,q,r$ are pairwise distinct odd primes",
+      "id": "distinct-odd-primes",
+      "lean_fragment": "    Nat.Prime p → Nat.Prime q → Nat.Prime r →\n    Odd p → Odd q → Odd r →\n    p ≠ q → p ≠ r → q ≠ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$k=pqr,\\qquad p+1=ad,\\qquad q+1=bd,\\qquad r+1=cd,$$",
+      "id": "three-prime-product",
+      "lean_fragment": "    k = p * q * r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The original equations are $p=ad-1$, $q=bd-1$ and $r=cd-1$. Their displayed successor forms are equivalent under primality.",
+      "id": "successor-equations",
+      "lean_fragment": "    p + 1 = a * d → q + 1 = b * d → r + 1 = c * d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$",
+      "id": "gcd-of-successors",
+      "lean_fragment": "    d = Nat.gcd (p + 1) (Nat.gcd (q + 1) (r + 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$",
+      "id": "product-divides-successor",
+      "lean_fragment": "    a * b * c * d ∣ k + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $k$ is a Lucas-Carmichael number, that is, $k$ is squarefree and composite, $k>1$, and every prime $s$ dividing $k$ satisfies $s+1\\mid k+1$.",
+      "id": "squarefree-composite",
+      "lean_fragment": "def RotondoIsLucasCarmichael (k : ℕ) : Prop :=\n  Squarefree k ∧ ¬Nat.Prime k ∧ 1 < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $k$ is a Lucas-Carmichael number, that is, $k$ is squarefree and composite, $k>1$, and every prime $s$ dividing $k$ satisfies $s+1\\mid k+1$.",
+      "id": "all-prime-divisors",
+      "lean_fragment": "  Squarefree k ∧ ¬Nat.Prime k ∧ 1 < k ∧\n    ∀ s : ℕ, Nat.Prime s → s ∣ k → s + 1 ∣ k + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1cb60251f590ef3c42ac979202bd5514059b4b1e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the full implication over natural numbers, including the exact gcd equality and the Lucas-Carmichael condition on every prime divisor.",
+      "credit": "Davide Rotondo proposed the conjecture in the second comment of OEIS A006972 on 23 December 2020. Trureturing’s fixed theorem RotondoLucasCarmichaelCriterion.result proves the full conjecture.",
+      "motivation": "For a product of three distinct odd primes, Rotondo asks whether the gcd of the prime successors and one divisibility hypothesis suffice to establish the Lucas-Carmichael property.",
+      "statement": "For every choice of positive natural numbers $a,b,c,d,p,q,r,k$, suppose that $p,q,r$ are pairwise distinct odd primes and that\n$$k=pqr,\\qquad p+1=ad,\\qquad q+1=bd,\\qquad r+1=cd,$$\n$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$\nProve that $k$ is a Lucas-Carmichael number, that is, $k$ is squarefree and composite, $k>1$, and every prime $s$ dividing $k$ satisfies $s+1\\mid k+1$.",
+      "title": "Rotondo’s Lucas-Carmichael sufficient-condition conjecture in OEIS A006972"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留自然数上的完整蕴含，包括原题指定的最大公因数等式，以及结论对乘积每个素因子的整除要求。",
+      "credit": "Davide Rotondo 于 2020 年 12 月 23 日在 OEIS A006972 的第二条评论中提出猜想。Trureturing 固定版本的定理 RotondoLucasCarmichaelCriterion.result 证明了完整命题。",
+      "motivation": "对于三个两两不同的奇素数的乘积，Rotondo 提问这些素数后继的最大公因数与一条整除假设能否推出卢卡斯–卡迈克尔性质。",
+      "statement": "对任意正自然数 $a,b,c,d,p,q,r,k$，设 $p,q,r$ 为两两不同的奇素数，且满足\n$$k=pqr,\\qquad p+1=ad,\\qquad q+1=bd,\\qquad r+1=cd,$$\n$$d=\\gcd(p+1,q+1,r+1),\\qquad abcd\\mid k+1.$$\n证明 $k$ 是卢卡斯–卡迈克尔数，即 $k$ 是无平方因子的合数，$k>1$，且对每个整除 $k$ 的素数 $s$ 都有 $s+1\\mid k+1$。",
+      "title": "Rotondo 的 OEIS A006972 卢卡斯–卡迈克尔数充分条件猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163123-EB3A-RotondoLucasCarmichaelSufficientCondition",
+  "review_scope": {
+    "boundary_cases": "Primality excludes zero and one as factors, oddness excludes two, and pairwise distinctness excludes repetitions. The consequent’s strict lower bound makes the nonprimality test express compositeness.",
+    "correspondence": {
+      "conclusion": "The Lucas-Carmichael predicate holds for the specified product k, with the prime-divisor divisibility in the direction given by the OEIS name.",
+      "correspondence": "In each subtraction equation primality makes the predecessor positive, so the successor equality and the subtraction equation are equivalent. Associativity of gcd justifies the Lean nesting, and explicit positivity follows from primality and the product equations.",
+      "definitions": "The Lean predicate holds for a squarefree natural number greater than one that is nonprime and whose every prime divisor has successor dividing its successor.",
+      "hypotheses": "The three factors are pairwise distinct odd primes. The target retains their product, the three successor equations, the exact gcd equality and the divisibility by the product of the four coefficients.",
+      "reviewer": "site-review-HgiLswc5-a8Oc1grY39WnUTlhQ1rAtgMxjI-w8VGfcc",
+      "scope": "The target is Rotondo’s single sufficient-condition conjecture over all admissible natural-number tuples. Its literature credit records the later complete Trureturing Lean proof.",
+      "source_statement": "OEIS A006972 COMMENTS, second comment of 23 December 2020, states Rotondo’s implication. NAME supplies the meaning of its concluding predicate."
+    },
+    "dependencies": "The target imports Mathlib.Data.Nat.Squarefree. The source correspondence uses natural primality, oddness, products, gcd and divisibility. The separately cited Trureturing theorem has the same premises and predicate.",
+    "domains": "All eight outer variables and the inner prime-divisor variable are naturals. The original premises entail the strict positivity bounds used for the outer variables.",
+    "nonvacuity": "The archive records the admissible tuple (1, 2, 5, 4, 3, 7, 19, 399). Its successors are 4, 8 and 20 with gcd 4, and the coefficient product 40 divides 400.",
+    "preparer": "site-publication-1cb60251f590ef3c42ac979202bd5514059b4b1e",
+    "reviewer": "site-review-HgiLswc5-a8Oc1grY39WnUTlhQ1rAtgMxjI-w8VGfcc",
+    "source_sha256": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982",
+    "target_digest": "99f90aaaf8a7965cd006f30e2e3e9a6f8a8e07684f9ef71bdcdaeb65ab6cc249"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Davide Rotondo"
+    ],
+    "locator": "OEIS A006972, COMMENTS (%C), second comment, beginning “Conjecture: if k = p*q*r”, signed Davide Rotondo, 23 December 2020. NAME (%N) gives the definition.",
+    "path": "README.md",
+    "prior_credit": "Davide Rotondo proposed this sufficient condition on 23 December 2020. The fixed Trureturing Lean theorem RotondoLucasCarmichaelCriterion.result proves the full conjecture for every admissible tuple of natural numbers.",
+    "revision": "1cb60251f590ef3c42ac979202bd5514059b4b1e",
+    "sha256": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982"
+  },
+  "source_digest": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982",
+  "sources": {
+    "README.md": {
+      "sha256": "186491ca207d58175e03265b9b21a9a07ec75bb2b26e0131884283d49ca47982"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Squarefree\n\n/-- The Lucas-Carmichael predicate from the name of OEIS A006972. -/\ndef RotondoIsLucasCarmichael (k : ℕ) : Prop :=\n  Squarefree k ∧ ¬Nat.Prime k ∧ 1 < k ∧\n    ∀ s : ℕ, Nat.Prime s → s ∣ k → s + 1 ∣ k + 1\n\n/-- Rotondo's sufficient-condition conjecture from the comment of 23 December 2020. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b c d p q r k : ℕ,\n    0 < a → 0 < b → 0 < c → 0 < d →\n    0 < p → 0 < q → 0 < r → 0 < k →\n    k = p * q * r →\n    Nat.Prime p → Nat.Prime q → Nat.Prime r →\n    Odd p → Odd q → Odd r →\n    p ≠ q → p ≠ r → q ≠ r →\n    p + 1 = a * d → q + 1 = b * d → r + 1 = c * d →\n    d = Nat.gcd (p + 1) (Nat.gcd (q + 1) (r + 1)) →\n    a * b * c * d ∣ k + 1 →\n    RotondoIsLucasCarmichael k\n",
+    "state": "preparing",
+    "target_digest": "99f90aaaf8a7965cd006f30e2e3e9a6f8a8e07684f9ef71bdcdaeb65ab6cc249"
+  },
+  "target_id": "proposition"
+}
